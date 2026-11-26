@@ -47,3 +47,54 @@ Stav „Běží“ na stránce znamená: onchat.cz to k uvedenému dni uvádí j
 7. Stránka má `noindex`, kanonická adresa a strukturovaná data jsou připravená na https://onchat.cz/. Obrázek pro sdílení zatím používá logo 1200 px, vlastní náhled chybí.
 8. Odkazy v patičce vedou na existující stránky onchat.cz (ověřeno HTTP 200 u funkce, integrace, cenik, dokumentace, bezpecnost, ai-transparentnost, kontakt, o-nas, prihlaseni; ostatní jsou převzaté z patičky živého webu).
 9. Sitemap onchat.cz/sitemap.xml vrací 500 (stejně jako v auditu z 9. 11.).
+
+## Druhé kolo, 26. 11. 2026: ceník a podstránky
+
+Podnět vlastníka: „Ceník nesedí a je poškozený, sjednoť všechny podstránky podle homepage.“ Živý web jsme znovu jen četli (curl, bez přihlášení, bez odeslání formuláře).
+
+### Ceník: co nesedělo proti onchat.cz/cenik a jak je to teď
+
+Ceny měsíčně i ročně, počty AI konverzací, botů, operátorů, retence a ceny navýšení seděly už v prvním návrhu. Rozdíly byly tyto:
+
+| Co nesedělo | Živý web | Dřív u nás | Teď |
+|---|---|---|---|
+| Objem znalostí Pro a Business | „do 3 000 tis. znaků“, „do 15 000 tis. znaků“ | „do 3 milionů“, „do 15 milionů“ (stejná hodnota, jiný zápis) | zápis přesně podle živého webu, i u Zdarma a Start („tis.“) |
+| Model | „Claude Haiku (rychlý)“, „Claude Sonnet (přesnější)“ | bez přívlastku | doplněno „rychlý“ a „přesnější“ |
+| Řádek funkcí tarifu | Zdarma „Live chat a AI bot“, placené „Helpdesk, šablony, přiřazení“ | v kartách chyběl, helpdesk jen v poznámce pod ceníkem | vlastní řádek „Funkce“ ve všech čtyřech tarifech |
+| Patička „Běží na OnChatu“ | položka tarifu Zdarma | schovaná ve větě pod cenou | v řádku „Funkce“ tarifu Zdarma |
+| Tarif Zdarma pod cenou | „navždy zdarma“ | „Bez časového omezení, s patičkou…“ | „Navždy zdarma“ |
+| Roční cena | „ročně 3 900 Kč (2 měsíce zdarma)“ | ve větě, na 768 px se lámala různě | „Ročně 3 900 Kč, 2 měsíce zdarma“, částka zvýrazněná, vždy na stejném řádku |
+| Po vyčerpání | Zdarma „Po vyčerpání AI chat běží dál s lidmi“, placené „Navýšení X Kč za konverzaci“ | dva různé popisky řádku (Po vyčerpání / Navýšení), „Chat běží dál s lidmi“ | jeden řádek „Po vyčerpání balíku“ ve všech tarifech, text podle živého webu |
+| Zvýrazněný tarif | Pro | žádný | Pro má odlišené pozadí, bez vymyšleného štítku |
+| Definice AI konverzace pod ceníkem | je přímo pod tarify | jen v otázkách | pod tarify na úvodní stránce i na /cenik |
+| Otázky k ceně | 4 otázky včetně „Platí se za operátory?“, věty o konverzaci přes přelom měsíce a o vystavení faktury | chyběla otázka o operátorech, věta o přelomu měsíce a kdo vystavuje fakturu | doplněno na úvodní stránce, na /cenik všechny čtyři otázky |
+| Strukturovaná data | 4 nabídky | 4 nabídky psané ručně | generují se ze stejné tabulky jako viditelný ceník, nemůžou se rozejít |
+
+„Poškození“ rozvržení:
+
+- Řádky tarifů nedržely linku. Každá karta měla vlastní mřížku, takže při dvouřádkovém textu (768 px, věta pod cenou tarifu Zdarma) se řádky sousedních karet rozešly. Teď karty sdílejí řádky přes CSS subgrid: stejný údaj je ve všech tarifech jedné řady ve stejné výšce, na 1440 (4 sloupce), 768 (2 × 2) i 390 px (pod sebou). Skript `tools/overeni.cjs` to měří.
+- Karty se objevovaly až animací při posunu. Kdo stránku tiskl, ukládal do PDF nebo měl pomalý skript, mohl vidět prázdné místo. Ceník teď animaci nepoužívá a v tisku je vidět vše.
+- Mezi řádky přibyly linky, takže se tarify čtou jako tabulka.
+
+Co dál čeká na potvrzení: jestli ceník z onchat.cz platí a jestli jsou platby aktivní. Na stránce je to dál viditelně označené. Jiný zdroj cen než živý web nemáme.
+
+### Podstránky
+
+Všechny veřejné stránky onchat.cz (navigace, patička, odkazy v textech; sitemap.xml vrací 500) mají v návrhu vlastní stránku se stejnou hlavičkou, patičkou, tokeny a motivy jako úvodní stránka. Sestavuje je `tools/build.py` ze zdrojů v `src/`.
+
+| Stránka | Zdroj | Jak je obsah převzatý |
+|---|---|---|
+| /funkce, /ai-chatbot, /live-chat, /helpdesk, /integrace, /cenik, /srovnani, /dokumentace, /bezpecnost, /ai-transparentnost, /o-nas, /kontakt | stejnojmenná stránka onchat.cz, čteno 26. 11. 2026 | přeformulováno do stylu úvodní stránky, fakta beze změny, u každého bloku zdrojový štítek |
+| /obchodni-podminky, /ochrana-udaju, /zpracovatelska-smlouva, /subzpracovatele, /cookies, /pravidla-ai, /reklamacni-rad, /podminky-vlastniho-klice | stejnojmenná stránka onchat.cz | znění převzato strojově beze změny (`src/legal/`), včetně upozornění „NÁVRH – před použitím zkontroluje advokát“ a značek [doplnit]; nahoře štítek „Převzato z onchat.cz k 26. 11. 2026“ s odkazem na originál |
+
+Stavy funkcí na podstránkách používají stejné čtyři štítky jako úvodní stránka. Převod ze živého webu: „Dostupné“ = Běží, „Za příznakem“ = Připraveno v kódu, „Plánováno“ = Plánujeme. Ověřujeme zůstává u stejných čtyř věcí jako v tabulce výše.
+
+Zástupné a neúplné:
+
+1. /kontakt nemá formulář. Živý formulář potřebuje server onchat.cz (ochrana CSRF), návrh proto nabízí e-mail a odkaz na formulář na onchat.cz a viditelně to říká.
+2. /prihlaseni vlastní stránku nemá, je to vstup do aplikace. Patička na něj odkazuje na onchat.cz.
+3. /o-nas: živá stránka slibuje „zásady“, ale žádné neuvádí. Návrh je nedomýšlí. Místo podnikání provozovatele je v právních textech [doplnit], stránka to označuje „Zatím chybí“.
+4. /srovnani: ceny ostatních nástrojů uvádí onchat.cz k 7. 11. 2026. Sami jsme je neověřovali a stránka to říká. Graf je z úvodní stránky onchat.cz.
+5. Ilustrační výměny na /ai-chatbot jsou stejné jako na úvodní stránce a jsou tak označené.
+6. Kanonické adresy a strukturovaná data míří na onchat.cz, všechny stránky mají `noindex, nofollow`.
+7. Právní texty mluví o „dokumentu 03, 04, 07, 08“ bez odkazů. Tak je to i na živém webu, neměnili jsme to.

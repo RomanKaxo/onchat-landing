@@ -1,0 +1,59 @@
+<section class="phero">
+  <div class="wrap">
+    {{CRUMBS}}
+    <div class="phero-grid">
+      <h1>Dokumentace: od skriptu po schránku</h1>
+      <div class="phero-side">
+        <p class="lead">Jak vložit widget, naučit bota znalosti, nastavit povolené domény a&nbsp;pracovat se schránkou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-first" aria-label="Postup">
+  <div class="wrap sec-grid">
+    <div class="full">
+      <ol class="doc">
+        <li><div>
+          <h2>Vložení widgetu</h2>
+          <p>V&nbsp;aplikaci otevřete bota, zkopírujte kód a&nbsp;vložte ho před konec značky body.</p>
+          {{CODE}}
+        </div></li>
+        <li><div>
+          <h2>Povolené domény</h2>
+          <p>Do nastavení bota zapište adresy webů, kde smí widget běžet, například https://www.vasefirma.cz. Jinde ho prohlížeč nezobrazí.</p>
+        </div></li>
+        <li><div>
+          <h2>Znalosti</h2>
+          <p>Přidávejte krátké, věcné texty. U&nbsp;častých dotazů vyplňte otázku tak, jak ji píšou zákazníci. Každý text se rozdělí na úseky a&nbsp;bot z&nbsp;nich vybírá nejvhodnější.</p>
+        </div></li>
+        <li><div>
+          <h2>Předání člověku</h2>
+          <p>Když návštěvník napíše „člověk“, „operátor“ nebo „podpora“, nebo bot nezná odpověď, konverzace se označí jako čekající. Odpověď agenta převezme konverzaci a&nbsp;bot přestane odpovídat.</p>
+        </div></li>
+        <li><div>
+          <h2>Retence a&nbsp;výmaz</h2>
+          <p>Retenci nastavíte u&nbsp;každého bota. Starší konverzace systém každou noc smaže.</p>
+        </div></li>
+      </ol>
+      <div class="src-row">
+        <p class="src">Zdroj: <a href="https://onchat.cz/dokumentace">onchat.cz/dokumentace</a>, čteno {{READ}}. Soubor widget.js na adrese z&nbsp;kódu odpovídá.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tight sec-last">
+  <div class="wrap sec-grid">
+    <nav class="next" aria-labelledby="dal-h">
+      <h2 id="dal-h">Kam dál</h2>
+      <ul>
+        <li><a href="{{R}}integrace/"><b>Integrace</b><span>Co běží dnes a&nbsp;co je v&nbsp;plánu.</span></a></li>
+        <li><a href="{{R}}helpdesk/"><b>Helpdesk</b><span>Práce se schránkou po předání.</span></a></li>
+        <li><a href="{{R}}bezpecnost/"><b>Bezpečnost a&nbsp;GDPR</b><span>Retence podle tarifu, export a&nbsp;výmaz.</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+{{CTA}}

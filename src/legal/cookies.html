@@ -1,0 +1,77 @@
+<h1>Zásady používání cookies a úložiště prohlížeče</h1>
+<blockquote>
+<p><strong>NÁVRH – před použitím zkontroluje advokát.</strong> Stav k 7. 11. 2026. Údaje v hranatých závorkách [doplnit] nebo [ověřit] je nutné potvrdit před zveřejněním.</p>
+</blockquote>
+<h2>1. Právní rámec</h2>
+<p>Podle § 89 odst. 3 zákona č. 127/2005 Sb., o elektronických komunikacích, je ukládání informací do zařízení uživatele a přístup k nim možný jen se souhlasem uživatele, s výjimkou případů, kdy je to nezbytné pro poskytnutí služby, kterou si uživatel výslovně vyžádal. Tato pravidla se týkají cookies i jiných úložišť prohlížeče, například sessionStorage.</p>
+<h2>2. Web onchat.cz a administrace</h2>
+<table>
+<thead>
+<tr>
+<th>Název</th>
+<th>Typ</th>
+<th>Účel</th>
+<th>Doba</th>
+<th>Souhlas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>relační cookie aplikace [doplnit přesný název]</td>
+<td>cookie první strany</td>
+<td>udržení přihlášení a ochrana formulářů proti podvržení (CSRF)</td>
+<td>do zavření prohlížeče, nejdéle [doplnit]</td>
+<td>není potřeba – technicky nezbytné</td>
+</tr>
+</tbody>
+</table>
+<p>Na webu onchat.cz <strong>nepoužíváme analytické, reklamní ani sledovací cookies</strong> a nevkládáme nástroje třetích stran, které by cookies ukládaly. [ověřit před zveřejněním; při přidání analytiky dokument doplnit a zavést souhlas]</p>
+<p>Proto na webu onchat.cz nezobrazujeme cookie lištu se souhlasem. [ověří advokát]</p>
+<h2>3. Widget OnChat na webech zákazníků</h2>
+<h3>3.1 Jak widget funguje</h3>
+<ul>
+<li>Na web zákazníka se vkládá malý skript, který vytvoří tlačítko chatu a <strong>izolovaný rám (iframe)</strong> načítaný z domény onchat.cz.</li>
+<li>Skript <strong>nečte cookies ani obsah hostitelské stránky</strong>.</li>
+<li>Widget <strong>nepoužívá žádné cookies</strong>, ani první, ani třetí strany.</li>
+</ul>
+<h3>3.2 Co widget ukládá</h3>
+<table>
+<thead>
+<tr>
+<th>Název</th>
+<th>Typ</th>
+<th>Kde</th>
+<th>Účel</th>
+<th>Doba</th>
+<th>Souhlas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identifikátor relace chatu [doplnit přesný klíč]</td>
+<td>sessionStorage</td>
+<td>jen v rámu widgetu (doména onchat.cz)</td>
+<td>náhodný 48znakový token, díky kterému konverzace nezmizí při přechodu mezi stránkami webu a nikdo jiný ji nemůže číst</td>
+<td>do zavření karty prohlížeče</td>
+<td>podle našeho výkladu není potřeba – viz 3.3</td>
+</tr>
+</tbody>
+</table>
+<p>Token neobsahuje žádné osobní údaje. Na serveru ukládáme jen jeho kryptografický otisk (SHA-256). Token se nepoužívá ke sledování návštěvníka napříč weby ani k reklamě. sessionStorage je vázáno na jednu kartu prohlížeče a po jejím zavření je prohlížeč smaže.</p>
+<h3>3.3 Proč podle našeho výkladu není potřeba souhlas</h3>
+<p>Identifikátor relace je nezbytný k tomu, aby chat, o který návštěvník požádal, fungoval (spojení zpráv do jedné konverzace). Nepoužívá se k analytice ani marketingu.</p>
+<p><strong>Otevřená otázka:</strong> zda je ukládání identifikátoru „nezbytné“ již při načtení widgetu, nebo až ve chvíli, kdy návštěvník chat otevře. Bezpečnější varianta je vytvářet identifikátor až po otevření chatu nebo odeslání první zprávy. [ověří advokát; ověřit chování v kódu]</p>
+<h3>3.4 Co widget nedělá</h3>
+<ul>
+<li>nesleduje pohyb návštěvníka po webu pro analytické účely,</li>
+<li>nezobrazuje proaktivní zprávy podle chování návštěvníka [ověřit; pokud bude zavedeno, spouštět jen po souhlasu z cookie lišty zákazníka],</li>
+<li>nepoužívá otisk prohlížeče (fingerprinting),</li>
+<li>nenačítá skripty z domén třetích stran.</li>
+</ul>
+<h3>3.5 Povinnosti zákazníka</h3>
+<p>Zákazník jako provozovatel webu odpovídá za informování návštěvníků o všech technologiích na svém webu. Doporučujeme uvést widget OnChat ve svých zásadách cookies jako technicky nezbytné úložiště s popisem podle bodu 3.2.</p>
+<h2>4. Jak úložiště odstranit</h2>
+<p>Data v sessionStorage prohlížeč smaže po zavření karty. Cookies a úložiště lze kdykoli smazat v nastavení prohlížeče. Bez relační cookie se nelze přihlásit do administrace; bez identifikátoru relace chat po přechodu na jinou stránku začne novou konverzaci.</p>
+<h2>5. Změny</h2>
+<p>O změnách, zejména o zavedení nových cookies nebo úložišť, informujeme v tomto dokumentu a zákazníky e-mailem.</p>
+<p>Účinnost od [doplnit].</p>

@@ -89,3 +89,14 @@ Interaktivní prvky mají výšku aspoň 40 px (dotazy ve widgetu, hodnocení), 
 | informativně | #11A8D3 | #FFFFFF | 2.78:1 | – | jen informace | značková barva na bílé: na text se NEPOUŽÍVÁ |
 
 Dvojic: 60, neprošlo: 0
+
+## Druhé kolo, 26. 11. 2026: všech 21 stránek
+
+`tools/overeni.cjs` prošel 21 stránek ve třech šířkách (1440, 768, 390 px) a dvou motivech, tedy 126 stavů, na 768 a 390 px navíc s otevřenou nabídkou.
+
+- Vodorovné přetečení: 0 px ve všech stavech. Tabulky právních textů se na úzké šířce posouvají uvnitř vlastního rámu, který je dosažitelný klávesnicí.
+- Chyby v konzoli a nenačtené soubory: žádné.
+- axe-core (WCAG 2.0–2.2 A/AA a best-practice): 0 porušení ve všech stavech.
+- Neúplné (axe nemohl rozhodnout): kontrast buněk tabulek právních textů na 390 px, které jsou v tu chvíli odrolované mimo viditelnou část rámu. Používají stejné dvojice barev jako zbytek stránky (text na pozadí, text na ploše), které `tools/kontrast.py` měří.
+- Ceník: řádky tarifů ve stejné řadě mají shodnou výšku na všech šířkách, žádná buňka není prázdná ani oříznutá.
+- `tools/kontrast.py`: 60 dvojic, neprošlo 0. `tools/odkazy.py`: všechny odkazy a soubory vrací 200.

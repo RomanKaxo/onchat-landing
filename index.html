@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ONChat: webový chat s AI asistentem a schránkou pro tým</title>
 <meta name="description" content="ONChat je chat na web a e-shop. AI asistent odpovídá z vašich podkladů, přizná, že je AI, a když neví, předá konverzaci člověku do sdílené schránky. Ceník v korunách.">
-<!-- NÁVRH: dokud stránku neschválí ONHOST, zůstává mimo index. Při spuštění řádek odstranit. -->
+<!-- NÁVRH: dokud web neschválí ONHOST, zůstává mimo index. Při spuštění řádek odstranit. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://onchat.cz/">
 <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="ONChat">
 <meta property="og:url" content="https://onchat.cz/">
 <meta property="og:title" content="ONChat: chat, který ví, odkud to ví">
-<meta property="og:description" content="AI asistent odpovídá z vašich podkladů, přizná, že je AI, a když neví, předá konverzaci člověku.">
+<meta property="og:description" content="ONChat je chat na web a e-shop. AI asistent odpovídá z vašich podkladů, přizná, že je AI, a když neví, předá konverzaci člověku do sdílené schránky. Ceník v korunách.">
 <meta property="og:image" content="https://onchat.cz/assets/img/onchat-logo-1200.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -27,43 +27,134 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://onchat.cz/#web",
+   "url": "https://onchat.cz/",
+   "name": "ONChat",
+   "inLanguage": "cs-CZ"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://onchat.cz/#aplikace",
+   "name": "ONChat",
+   "url": "https://onchat.cz/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "cs-CZ",
+   "description": "Webový chat s AI asistentem, který odpovídá z podkladů firmy, a sdílená schránka pro předání konverzace člověku.",
+   "offers": [
     {
-      "@type": "WebSite",
-      "@id": "https://onchat.cz/#web",
-      "url": "https://onchat.cz/",
-      "name": "ONChat",
-      "inLanguage": "cs-CZ"
+     "@type": "Offer",
+     "name": "Zdarma",
+     "price": "0",
+     "priceCurrency": "CZK",
+     "url": "https://onchat.cz/cenik"
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://onchat.cz/#aplikace",
-      "name": "ONChat",
-      "url": "https://onchat.cz/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "inLanguage": "cs-CZ",
-      "description": "Webový chat s AI asistentem, který odpovídá z podkladů firmy, a sdílená schránka pro předání konverzace člověku.",
-      "offers": [
-        { "@type": "Offer", "name": "Zdarma", "price": "0", "priceCurrency": "CZK", "url": "https://onchat.cz/cenik" },
-        { "@type": "Offer", "name": "Start", "price": "390", "priceCurrency": "CZK", "url": "https://onchat.cz/cenik" },
-        { "@type": "Offer", "name": "Pro", "price": "990", "priceCurrency": "CZK", "url": "https://onchat.cz/cenik" },
-        { "@type": "Offer", "name": "Business", "price": "2490", "priceCurrency": "CZK", "url": "https://onchat.cz/cenik" }
-      ]
+     "@type": "Offer",
+     "name": "Start",
+     "price": "390",
+     "priceCurrency": "CZK",
+     "url": "https://onchat.cz/cenik"
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://onchat.cz/#otazky",
-      "mainEntity": [
-        { "@type": "Question", "name": "Jaké jazykové modely ONChat používá?", "acceptedAnswer": { "@type": "Answer", "text": "Podle ceníku na onchat.cz odpovídá v tarifech Zdarma a Start model Claude Haiku a v tarifech Pro a Business model Claude Sonnet od společnosti Anthropic." } },
-        { "@type": "Question", "name": "Co je AI konverzace?", "acceptedAnswer": { "@type": "Answer", "text": "Konverzace návštěvníka, ve které odpověděla AI, a to až 5 odpovědí AI. Delší rozhovor čerpá další AI konverzaci za každých dalších 5 odpovědí. Odpovědi lidí z týmu a odpovědi ze šablon FAQ se nepočítají." } },
-        { "@type": "Question", "name": "Co se stane po vyčerpání AI konverzací?", "acceptedAnswer": { "@type": "Answer", "text": "U placených tarifů lze dokoupit balík 500 konverzací za cenu navýšení daného tarifu. Bez navýšení widget funguje dál a konverzace jdou rovnou lidem." } },
-        { "@type": "Question", "name": "Může se AI asistent splést?", "acceptedAnswer": { "@type": "Answer", "text": "Ano. Proto má každá konverzace cestu k člověku a v historii je vidět, z jakých podkladů asistent vycházel." } },
-        { "@type": "Question", "name": "Potřebuji k ONChatu hosting ONHOST nebo účet OnPass?", "acceptedAnswer": { "@type": "Answer", "text": "Ne. ONChat je samostatná služba, hosting ONHOST ani účet OnPass k ní nepotřebujete." } }
-      ]
+     "@type": "Offer",
+     "name": "Pro",
+     "price": "990",
+     "priceCurrency": "CZK",
+     "url": "https://onchat.cz/cenik"
+    },
+    {
+     "@type": "Offer",
+     "name": "Business",
+     "price": "2490",
+     "priceCurrency": "CZK",
+     "url": "https://onchat.cz/cenik"
     }
-  ]
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://onchat.cz/#otazky",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Jaké jazykové modely ONChat používá?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Podle ceníku odpovídá v tarifech Zdarma a Start model Claude Haiku, v tarifech Pro a Business model Claude Sonnet od společnosti Anthropic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Co je AI konverzace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Konverzace návštěvníka, ve které odpověděla AI, a to až 5 odpovědí AI. Běžný dotaz se vejde do jedné. Delší rozhovor čerpá další AI konverzaci za každých dalších 5 odpovědí. Odpovědi lidí z týmu a odpovědi ze šablon FAQ se nepočítají. Konverzace, která pokračuje v dalším měsíci, se v něm započítá znovu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Co se stane po vyčerpání konverzací?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "U placených tarifů dokoupíte balík 500 konverzací za cenu navýšení svého tarifu. Bez navýšení widget funguje dál a konverzace jdou rovnou lidem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Platí se za operátory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ne zvlášť. Počet operátorů je součástí tarifu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Může se asistent splést?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Proto má každá konverzace cestu k člověku a v historii vidíte, z jakých podkladů asistent vycházel. Čím přesnější podklady mu dáte, tím přesnější odpovědi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Co se stane, když model vypadne?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Podle návrhu podmínek bot v takové chvíli negeneruje AI odpovědi a služba nabídne návštěvníkovi předání člověku. Toto chování v produktu ještě ověřujeme, proto ho ukázka nahoře označuje jako simulaci."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Potřebuji hosting ONHOST nebo účet OnPass?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ne. ONChat je samostatná služba z ekosystému ONHOST. Hosting ONHOST ani účet OnPass k ní nepotřebujete, obojí je volitelné."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jak se k ONChatu dostanu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Napište nám přes stránku Kontakt, zařadíme vás mezi první uživatele. Veřejnou registraci jsme na webu 26. 11. 2026 nenašli."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jak se platí?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Onchat.cz uvádí platbu kartou nebo převodem přes platební bránu Comgate. Fakturu vystavuje Adrian Staněk, IČO 08094616, neplátce DPH. Jestli jsou platby už aktivní, potvrdí ONHOST."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -81,22 +172,24 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#obsah" aria-label="ONChat, na začátek stránky">
+    <a class="logo" href="./" aria-label="ONChat, úvodní stránka">
       <svg viewBox="0 0 2009.6 560" width="108" height="30" aria-hidden="true"><use href="#logo"/></svg>
     </a>
     <nav class="nav" id="menu" aria-label="Hlavní">
-      <a href="#ukazka">Ukázka</a>
-      <a href="#funkce">Funkce a stav</a>
-      <a href="#soukromi">Soukromí</a>
-      <a href="#cenik">Ceník</a>
-      <a href="#otazky">Otázky</a>
+      <a href="funkce/">Funkce</a>
+      <a href="ai-chatbot/">AI chatbot</a>
+      <a href="live-chat/">Live chat</a>
+      <a href="helpdesk/">Helpdesk</a>
+      <a href="cenik/">Ceník</a>
+      <a href="bezpecnost/">Bezpečnost</a>
+      <a href="kontakt/">Kontakt</a>
     </nav>
     <div class="top-actions">
       <button class="icon-btn theme" type="button" id="theme" aria-label="Přepnout světlý a tmavý motiv">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 13 13 .7.7 0 0 0-.9-.9Z"/></svg>
       </button>
-      <a class="btn" href="https://onchat.cz/kontakt">Chci přístup</a>
+      <a class="btn" href="kontakt/">Chci přístup</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Nabídka">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
@@ -112,7 +205,7 @@
     <div class="hero-side">
       <p class="lead rv" style="--i:1">ONChat je chat na web a&nbsp;e‑shop. AI asistent odpovídá jen z&nbsp;vašich podkladů, přizná, že je AI, a&nbsp;když neví, předá konverzaci člověku z&nbsp;vašeho týmu.</p>
       <div class="hero-cta rv" style="--i:2">
-        <a class="btn" href="https://onchat.cz/kontakt">Chci přístup mezi prvními</a>
+        <a class="btn" href="kontakt/">Chci přístup mezi prvními</a>
         <a class="btn btn-quiet" href="#ukazka">Zkusit ukázku</a>
       </div>
     </div>
@@ -218,6 +311,7 @@ Kontakt</p>
       <h2 class="h2 rv" id="nevi-h">Co udělá, když odpověď nezná</h2>
       <p class="lead rv" style="--i:1">Řekne to. Asistent dostane jen úseky vašich podkladů a&nbsp;pravidla, která mu nastavíte. Co v&nbsp;podkladech není, neodhaduje.</p>
       <p class="muted rv" style="--i:2;max-width:52ch">AI se může mýlit. Proto má každá konverzace cestu k&nbsp;člověku a&nbsp;v&nbsp;historii vidíte, z&nbsp;jakých podkladů asistent vycházel.</p>
+      <p class="rv" style="--i:3"><a class="link more" href="ai-chatbot/">Jak AI chatbot odpovídá</a></p>
     </div>
     <ul class="exch">
       <li class="rv">
@@ -256,6 +350,7 @@ Kontakt</p>
     <div class="sec-head">
       <h2 class="h2 rv" id="funkce-h">Co ONChat umí a&nbsp;v&nbsp;jakém je to stavu</h2>
       <p class="lead rv" style="--i:1">U&nbsp;každé funkce uvádíme stav. Co je teprve v&nbsp;plánu, tak i&nbsp;označíme.</p>
+      <p class="rv" style="--i:2"><a class="link more" href="funkce/">Všechny funkce</a> <span class="muted">·</span> <a class="link more" href="integrace/">Integrace</a></p>
     </div>
     <div class="feat">
       <ul class="legend rv" aria-label="Legenda stavů">
@@ -317,6 +412,7 @@ Kontakt</p>
   <div class="wrap sec-grid">
     <div class="sec-head">
       <h2 class="h2 rv" id="nasazeni-h">Na web ho dostanete jedním řádkem</h2>
+      <p class="rv" style="--i:1"><a class="link more" href="dokumentace/">Celá dokumentace</a></p>
     </div>
     <div class="deploy">
       <ol class="steps">
@@ -327,7 +423,7 @@ Kontakt</p>
       </ol>
       <div class="codebox rv" style="--i:1">
         <div class="codebox-top"><span>Kód widgetu</span><button class="copy" type="button" id="copy" data-done="Zkopírováno">Kopírovat</button></div>
-        <pre id="code" tabindex="0" aria-label="Kód pro vložení widgetu"><code>&lt;<span class="t">script</span> <span class="a">src</span>="https://onchat.cz/widget.js" <span class="a">data-bot</span>="VÁŠ_KLÍČ" <span class="a">async</span>&gt;&lt;/<span class="t">script</span>&gt;</code></pre>
+        <pre id="code" tabindex="0" role="group" aria-label="Kód pro vložení widgetu"><code>&lt;<span class="t">script</span> <span class="a">src</span>="https://onchat.cz/widget.js" <span class="a">data-bot</span>="VÁŠ_KLÍČ" <span class="a">async</span>&gt;&lt;/<span class="t">script</span>&gt;</code></pre>
         <p class="codebox-note"><b>VÁŠ_KLÍČ</b> dostanete v&nbsp;aplikaci u&nbsp;svého bota. V&nbsp;nastavení pak zapíšete adresy webů, kde smí widget běžet, třeba https://www.vasefirma.cz.</p>
       </div>
       <div class="src-row" style="grid-column:1/-1;margin-top:0">
@@ -342,6 +438,7 @@ Kontakt</p>
     <div class="sec-head">
       <h2 class="h2 rv" id="soukromi-h">Kde skončí data vašich návštěvníků</h2>
       <p class="lead rv" style="--i:1">Pod vaší kontrolou. Retenci nastavíte u&nbsp;každého bota a&nbsp;starší konverzace systém každou noc smaže.</p>
+      <p class="rv" style="--i:2"><a class="link more" href="bezpecnost/">Bezpečnost a GDPR podrobně</a></p>
     </div>
     <div class="priv">
       <div class="ret rv">
@@ -373,71 +470,76 @@ Kontakt</p>
   <div class="wrap sec-grid">
     <div class="sec-head">
       <h2 class="h2 rv" id="cenik-h">Kolik stojí a&nbsp;co je v&nbsp;ceně</h2>
-      <p class="lead rv" style="--i:1">Ceny v&nbsp;korunách za měsíc. Balík AI konverzací je součástí tarifu, operátoři se zvlášť neplatí.</p>
+      <p class="lead rv" style="--i:1">Ceny v&nbsp;korunách za měsíc, při roční platbě dva měsíce zdarma. Balík AI konverzací je součástí tarifu, operátoři se zvlášť neplatí.</p>
     </div>
-    <div class="plans">
-      <article class="plan rv">
-        <h3>Zdarma</h3>
-        <p class="price num">0&nbsp;Kč <small>/ měsíc</small></p>
-        <p class="yr">Bez časového omezení, s&nbsp;patičkou „Běží na OnChatu“.</p>
-        <dl>
-          <div class="big"><dt>AI konverzací měsíčně</dt><dd>50</dd></div>
-          <div><dt>Boti a widgety</dt><dd>1</dd></div>
-          <div><dt>Operátoři v ceně</dt><dd>1</dd></div>
-          <div><dt>Znalosti</dt><dd>do 50 tisíc znaků</dd></div>
-          <div><dt>Model</dt><dd>Claude Haiku</dd></div>
-          <div><dt>Retence přepisů</dt><dd>až 30 dní</dd></div>
-          <div><dt>Po vyčerpání</dt><dd>Chat běží dál s&nbsp;lidmi</dd></div>
-        </dl>
-      </article>
-      <article class="plan rv" style="--i:1">
-        <h3>Start</h3>
-        <p class="price num">390&nbsp;Kč <small>/ měsíc</small></p>
-        <p class="yr">Ročně 3&nbsp;900&nbsp;Kč, tedy dva měsíce zdarma.</p>
-        <dl>
-          <div class="big"><dt>AI konverzací měsíčně</dt><dd>300</dd></div>
-          <div><dt>Boti a widgety</dt><dd>2</dd></div>
-          <div><dt>Operátoři v ceně</dt><dd>3</dd></div>
-          <div><dt>Znalosti</dt><dd>do 500 tisíc znaků</dd></div>
-          <div><dt>Model</dt><dd>Claude Haiku</dd></div>
-          <div><dt>Retence přepisů</dt><dd>až 180 dní</dd></div>
-          <div><dt>Navýšení</dt><dd>2,00&nbsp;Kč za konverzaci</dd></div>
-        </dl>
-      </article>
-      <article class="plan rv" style="--i:2">
-        <h3>Pro</h3>
-        <p class="price num">990&nbsp;Kč <small>/ měsíc</small></p>
-        <p class="yr">Ročně 9&nbsp;900&nbsp;Kč, tedy dva měsíce zdarma.</p>
-        <dl>
-          <div class="big"><dt>AI konverzací měsíčně</dt><dd>1&nbsp;500</dd></div>
-          <div><dt>Boti a widgety</dt><dd>5</dd></div>
-          <div><dt>Operátoři v ceně</dt><dd>10</dd></div>
-          <div><dt>Znalosti</dt><dd>do 3 milionů znaků</dd></div>
-          <div><dt>Model</dt><dd>Claude Sonnet</dd></div>
-          <div><dt>Retence přepisů</dt><dd>až 365 dní</dd></div>
-          <div><dt>Navýšení</dt><dd>1,50&nbsp;Kč za konverzaci</dd></div>
-        </dl>
-      </article>
-      <article class="plan rv" style="--i:3">
-        <h3>Business</h3>
-        <p class="price num">2&nbsp;490&nbsp;Kč <small>/ měsíc</small></p>
-        <p class="yr">Ročně 24&nbsp;900&nbsp;Kč, tedy dva měsíce zdarma.</p>
-        <dl>
-          <div class="big"><dt>AI konverzací měsíčně</dt><dd>5&nbsp;000</dd></div>
-          <div><dt>Boti a widgety</dt><dd>20</dd></div>
-          <div><dt>Operátoři v ceně</dt><dd>Bez limitu (fair use)</dd></div>
-          <div><dt>Znalosti</dt><dd>do 15 milionů znaků</dd></div>
-          <div><dt>Model</dt><dd>Claude Sonnet</dd></div>
-          <div><dt>Retence přepisů</dt><dd>až 730 dní</dd></div>
-          <div><dt>Navýšení</dt><dd>1,00&nbsp;Kč za konverzaci</dd></div>
-        </dl>
-      </article>
-    </div>
+<div class="plans">
+  <article class="plan">
+    <h3 class="plan-name">Zdarma</h3>
+    <p class="price num">0&nbsp;Kč <small>/ měsíc</small></p>
+    <p class="yr">Navždy zdarma</p>
+    <dl>
+      <div class="big"><dt>AI konverzací měsíčně</dt><dd>50</dd></div>
+      <div><dt>Boti a widgety</dt><dd>1</dd></div>
+      <div><dt>Operátoři v ceně</dt><dd>1</dd></div>
+      <div><dt>Znalosti</dt><dd>do 50 tis. znaků</dd></div>
+      <div><dt>Model</dt><dd>Claude Haiku <small>rychlý</small></dd></div>
+      <div><dt>Funkce</dt><dd>Live chat a AI bot <small>s patičkou „Běží na OnChatu“</small></dd></div>
+      <div><dt>Retence přepisů</dt><dd>až 30 dní</dd></div>
+      <div><dt>Po vyčerpání balíku</dt><dd>AI chat běží dál s&nbsp;lidmi <small>bez navýšení</small></dd></div>
+    </dl>
+  </article>
+  <article class="plan">
+    <h3 class="plan-name">Start</h3>
+    <p class="price num">390&nbsp;Kč <small>/ měsíc</small></p>
+    <p class="yr">Ročně <b>3&nbsp;900&nbsp;Kč</b>, 2&nbsp;měsíce zdarma</p>
+    <dl>
+      <div class="big"><dt>AI konverzací měsíčně</dt><dd>300</dd></div>
+      <div><dt>Boti a widgety</dt><dd>2</dd></div>
+      <div><dt>Operátoři v ceně</dt><dd>3</dd></div>
+      <div><dt>Znalosti</dt><dd>do 500 tis. znaků</dd></div>
+      <div><dt>Model</dt><dd>Claude Haiku <small>rychlý</small></dd></div>
+      <div><dt>Funkce</dt><dd>Helpdesk, šablony, přiřazení</dd></div>
+      <div><dt>Retence přepisů</dt><dd>až 180 dní</dd></div>
+      <div><dt>Po vyčerpání balíku</dt><dd>Navýšení 2,00&nbsp;Kč <small>za konverzaci</small></dd></div>
+    </dl>
+  </article>
+  <article class="plan is-top">
+    <h3 class="plan-name">Pro</h3>
+    <p class="price num">990&nbsp;Kč <small>/ měsíc</small></p>
+    <p class="yr">Ročně <b>9&nbsp;900&nbsp;Kč</b>, 2&nbsp;měsíce zdarma</p>
+    <dl>
+      <div class="big"><dt>AI konverzací měsíčně</dt><dd>1&nbsp;500</dd></div>
+      <div><dt>Boti a widgety</dt><dd>5</dd></div>
+      <div><dt>Operátoři v ceně</dt><dd>10</dd></div>
+      <div><dt>Znalosti</dt><dd>do 3&nbsp;000 tis. znaků</dd></div>
+      <div><dt>Model</dt><dd>Claude Sonnet <small>přesnější</small></dd></div>
+      <div><dt>Funkce</dt><dd>Helpdesk, šablony, přiřazení</dd></div>
+      <div><dt>Retence přepisů</dt><dd>až 365 dní</dd></div>
+      <div><dt>Po vyčerpání balíku</dt><dd>Navýšení 1,50&nbsp;Kč <small>za konverzaci</small></dd></div>
+    </dl>
+  </article>
+  <article class="plan">
+    <h3 class="plan-name">Business</h3>
+    <p class="price num">2&nbsp;490&nbsp;Kč <small>/ měsíc</small></p>
+    <p class="yr">Ročně <b>24&nbsp;900&nbsp;Kč</b>, 2&nbsp;měsíce zdarma</p>
+    <dl>
+      <div class="big"><dt>AI konverzací měsíčně</dt><dd>5&nbsp;000</dd></div>
+      <div><dt>Boti a widgety</dt><dd>20</dd></div>
+      <div><dt>Operátoři v ceně</dt><dd>Bez limitu <small>fair use</small></dd></div>
+      <div><dt>Znalosti</dt><dd>do 15&nbsp;000 tis. znaků</dd></div>
+      <div><dt>Model</dt><dd>Claude Sonnet <small>přesnější</small></dd></div>
+      <div><dt>Funkce</dt><dd>Helpdesk, šablony, přiřazení</dd></div>
+      <div><dt>Retence přepisů</dt><dd>až 730 dní</dd></div>
+      <div><dt>Po vyčerpání balíku</dt><dd>Navýšení 1,00&nbsp;Kč <small>za konverzaci</small></dd></div>
+    </dl>
+  </article>
+</div>
     <div class="price-notes">
-      <p class="rv">Ceny jsou konečné, provozovatel není plátcem DPH. Od tarifu Start je v&nbsp;ceně helpdesk se šablonami a&nbsp;přiřazováním.</p>
-      <p class="src rv">Zdroj: <a href="https://onchat.cz/cenik">onchat.cz/cenik</a>, čteno 26.&nbsp;11.&nbsp;2026.</p>
+      <p>Ceny jsou konečné, provozovatel není plátcem DPH. AI konverzace je konverzace návštěvníka, ve které odpověděla AI, a&nbsp;to až 5 odpovědí AI. Delší konverzace čerpá další AI konverzaci za každých dalších 5 odpovědí.</p>
+      <p><a class="link more" href="cenik/">Celý ceník a&nbsp;otázky k&nbsp;ceně</a> <span class="muted">·</span> <a class="link more" href="srovnani/">Srovnání s&nbsp;alternativami</a></p>
+      <p class="src">Zdroj: <a href="https://onchat.cz/cenik">onchat.cz/cenik</a>, čteno 26.&nbsp;11.&nbsp;2026.</p>
     </div>
-    <p class="ph price-ph rv"><b>Čeká na potvrzení:</b> zda je tento ceník schválený a&nbsp;zda jsou platby aktivní, potvrdí ONHOST. Do té doby ho berte jako stav zveřejněný na onchat.cz.</p>
+    <p class="ph price-ph"><b>Čeká na potvrzení:</b> ceník přesně kopíruje stav zveřejněný na onchat.cz/cenik k&nbsp;26.&nbsp;11.&nbsp;2026. Zda platí a&nbsp;zda jsou platby aktivní, potvrdí ONHOST.</p>
   </div>
 </section>
 
@@ -455,11 +557,15 @@ Kontakt</p>
       </details>
       <details class="rv">
         <summary>Co je AI konverzace?</summary>
-        <div class="a"><p>Konverzace návštěvníka, ve které odpověděla AI, a&nbsp;to až 5 odpovědí AI. Běžný dotaz se vejde do jedné. Delší rozhovor čerpá další AI konverzaci za každých dalších 5 odpovědí. Odpovědi lidí z&nbsp;týmu a&nbsp;odpovědi ze šablon FAQ se nepočítají.</p></div>
+        <div class="a"><p>Konverzace návštěvníka, ve které odpověděla AI, a&nbsp;to až 5 odpovědí AI. Běžný dotaz se vejde do jedné. Delší rozhovor čerpá další AI konverzaci za každých dalších 5 odpovědí. Odpovědi lidí z&nbsp;týmu a&nbsp;odpovědi ze šablon FAQ se nepočítají. Konverzace, která pokračuje v&nbsp;dalším měsíci, se v&nbsp;něm započítá znovu.</p></div>
       </details>
       <details class="rv">
         <summary>Co se stane po vyčerpání konverzací?</summary>
         <div class="a"><p>U&nbsp;placených tarifů dokoupíte balík 500 konverzací za cenu navýšení svého tarifu. Bez navýšení widget funguje dál a&nbsp;konverzace jdou rovnou lidem.</p></div>
+      </details>
+      <details class="rv">
+        <summary>Platí se za operátory?</summary>
+        <div class="a"><p>Ne zvlášť. Počet operátorů je součástí tarifu.</p></div>
       </details>
       <details class="rv">
         <summary>Může se asistent splést?</summary>
@@ -475,11 +581,11 @@ Kontakt</p>
       </details>
       <details class="rv">
         <summary>Jak se k&nbsp;ONChatu dostanu?</summary>
-        <div class="a"><p>Napište přes <a class="link" href="https://onchat.cz/kontakt">kontaktní formulář</a>, zařadíme vás mezi první uživatele. Veřejnou registraci jsme na webu 26.&nbsp;11.&nbsp;2026 nenašli.</p></div>
+        <div class="a"><p>Napište nám přes stránku <a class="link" href="kontakt/">Kontakt</a>, zařadíme vás mezi první uživatele. Veřejnou registraci jsme na webu 26.&nbsp;11.&nbsp;2026 nenašli.</p></div>
       </details>
       <details class="rv">
         <summary>Jak se platí?</summary>
-        <div class="a"><p>Onchat.cz uvádí platbu kartou nebo převodem přes platební bránu Comgate. Jestli jsou platby už aktivní, potvrdí ONHOST.</p></div>
+        <div class="a"><p>Onchat.cz uvádí platbu kartou nebo převodem přes platební bránu Comgate. Fakturu vystavuje Adrian Staněk, IČO&nbsp;08094616, neplátce DPH. Jestli jsou platby už aktivní, potvrdí ONHOST.</p></div>
       </details>
     </div>
   </div>
@@ -491,7 +597,7 @@ Kontakt</p>
     <div class="close-side">
       <p class="rv" style="--i:1">Tarif zdarma je bez platební karty. Zpracovatelská smlouva je součástí služby.</p>
       <div class="hero-cta rv" style="--i:2">
-        <a class="btn btn-ink" href="https://onchat.cz/kontakt">Chci přístup mezi prvními</a>
+        <a class="btn btn-ink" href="kontakt/">Chci přístup mezi prvními</a>
         <a class="btn btn-ink" href="#ukazka">Zpět k&nbsp;ukázce</a>
       </div>
     </div>
@@ -505,39 +611,46 @@ Kontakt</p>
     <div class="foot-about">
       <strong>ONChat</strong>
       <p>Webový chat, AI asistent a&nbsp;sdílená schránka podpory. Samostatná služba z&nbsp;ekosystému ONHOST.</p>
-      <p>Provozovatel: Adrian Staněk, IČO&nbsp;08094616, neplátce DPH.</p>
+      <p>Provozovatel: Adrian Staněk, IČO&nbsp;08094616, neplátce DPH. Ceny jsou konečné.</p>
     </div>
     <nav aria-label="Produkt">
       <h2>Produkt</h2>
       <ul>
-        <li><a href="https://onchat.cz/funkce">Funkce</a></li>
-        <li><a href="https://onchat.cz/integrace">Integrace</a></li>
-        <li><a href="https://onchat.cz/cenik">Ceník</a></li>
-        <li><a href="https://onchat.cz/dokumentace">Dokumentace</a></li>
+        <li><a href="funkce/">Funkce</a></li>
+        <li><a href="ai-chatbot/">AI chatbot</a></li>
+        <li><a href="live-chat/">Live chat</a></li>
+        <li><a href="helpdesk/">Helpdesk</a></li>
+        <li><a href="integrace/">Integrace</a></li>
+        <li><a href="cenik/">Ceník</a></li>
+        <li><a href="srovnani/">Srovnání</a></li>
+        <li><a href="dokumentace/">Dokumentace</a></li>
       </ul>
     </nav>
     <nav aria-label="Důvěra">
       <h2>Důvěra</h2>
       <ul>
-        <li><a href="https://onchat.cz/bezpecnost">Bezpečnost a GDPR</a></li>
-        <li><a href="https://onchat.cz/ai-transparentnost">Transparentnost AI</a></li>
-        <li><a href="https://onchat.cz/zpracovatelska-smlouva">Zpracovatelská smlouva</a></li>
-        <li><a href="https://onchat.cz/subzpracovatele">Subzpracovatelé</a></li>
-        <li><a href="https://onchat.cz/cookies">Cookies</a></li>
+        <li><a href="bezpecnost/">Bezpečnost a GDPR</a></li>
+        <li><a href="ai-transparentnost/">Transparentnost AI</a></li>
+        <li><a href="pravidla-ai/">Pravidla AI</a></li>
+        <li><a href="zpracovatelska-smlouva/">Zpracovatelská smlouva</a></li>
+        <li><a href="subzpracovatele/">Subzpracovatelé</a></li>
+        <li><a href="cookies/">Cookies</a></li>
       </ul>
     </nav>
     <nav aria-label="Firma">
       <h2>Firma</h2>
       <ul>
-        <li><a href="https://onchat.cz/o-nas">O nás</a></li>
-        <li><a href="https://onchat.cz/kontakt">Kontakt</a></li>
-        <li><a href="https://onchat.cz/obchodni-podminky">Obchodní podmínky</a></li>
-        <li><a href="https://onchat.cz/ochrana-udaju">Ochrana osobních údajů</a></li>
-        <li><a href="https://onchat.cz/prihlaseni">Přihlášení</a></li>
+        <li><a href="o-nas/">O nás</a></li>
+        <li><a href="kontakt/">Kontakt</a></li>
+        <li><a href="obchodni-podminky/">Obchodní podmínky</a></li>
+        <li><a href="ochrana-udaju/">Ochrana osobních údajů</a></li>
+        <li><a href="reklamacni-rad/">Reklamační řád</a></li>
+        <li><a href="podminky-vlastniho-klice/">Vlastní API klíč</a></li>
+        <li><a href="https://onchat.cz/prihlaseni">Přihlášení na onchat.cz</a></li>
       </ul>
     </nav>
     <div class="foot-mark" aria-hidden="true"><svg viewBox="0 0 2009.6 560"><use href="#logo"/></svg></div>
-    <p class="foot-legal"><span>Návrh stránky. Fakta podle onchat.cz ke dni 26.&nbsp;11.&nbsp;2026.</span><span>Ukázka konverzace je přednastavená a&nbsp;nevolá žádný model.</span></p>
+    <p class="foot-legal"><span>Návrh webu. Fakta podle onchat.cz ke dni 26.&nbsp;11.&nbsp;2026.</span><span>Ukázka konverzace je přednastavená a&nbsp;nevolá žádný model.</span></p>
   </div>
 </footer>
 
